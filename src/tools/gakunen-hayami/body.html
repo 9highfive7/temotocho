@@ -1,0 +1,30 @@
+<form id="form" novalidate>
+  <fieldset>
+    <legend>生年月日</legend>
+    <div class="row">
+      <div class="field"><label for="by">年</label><select id="by"></select></div>
+      <div class="field"><label for="bm">月</label><select id="bm"></select></div>
+      <div class="field"><label for="bd">日</label><select id="bd"></select></div>
+    </div>
+  </fieldset>
+  <div class="field">
+    <label for="fy">調べる年度</label>
+    <select id="fy"></select>
+    <span class="hint">年度は4月1日に始まり、翌年3月31日に終わります。</span>
+  </div>
+</form>
+
+<div class="result" id="result" aria-live="polite">
+  <p><span id="fyLabel"></span> <span class="answer" id="answer"></span></p>
+  <p class="result-note" id="detail"></p>
+</div>
+
+<div class="result">
+  <h2 class="table-title" id="tableTitle"><!--title--></h2>
+  <div class="table-scroll">
+    <table aria-labelledby="tableTitle">
+      <thead><tr><th scope="col">学年</th><th scope="col">この日から</th><th scope="col">この日までに生まれた人</th></tr></thead>
+      <tbody id="rows"><!--rows--></tbody>
+    </table>
+  </div>
+</div>

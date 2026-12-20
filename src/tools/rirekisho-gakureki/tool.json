@@ -6,6 +6,7 @@
   "description": "生年月日から履歴書の学歴欄に書く入学・卒業年月を計算します。西暦・和暦の両方に対応し、早生まれ、浪人、留年、高専、専門学校、大学院も反映。中学卒業からの行をコピーできます。",
   "category": "paperwork",
   "related": [
+    "gakunen-hayami",
     "wareki-seireki",
     "hizuke-keisan"
   ],
