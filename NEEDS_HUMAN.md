@@ -5,7 +5,9 @@ Claude は外部サービスへの登録・お金を使う操作・公開の手�
 
 ---
 
-## 1. 公開先を決めて、サイトを載せる（いちばん先）
+## 1. 公開先を決めて、サイトを載せる — 済（2026-12-21）
+本番URL: https://temotocho.ishidaman-ezu.workers.dev （site.config.json の baseUrl、サイトマップ、正規URL、robots.txt の Sitemap 行をこのURLに合わせた）
+
 **Cloudflare Workers**（静的アセットのみ、無料）で公開する。非公開のGitHubリポジトリのままでよい。Pages ではなく Workers の作成画面でつないだので、リポジトリ直下の `wrangler.jsonc` で設定している（name `temotocho`、`dist/` を公開、見つからないページは `404.html`、スクリプトなし）。
 
 手順（Cloudflare Workers の場合）
@@ -13,7 +15,7 @@ Claude は外部サービスへの登録・お金を使う操作・公開の手�
 2. 済（2026-12-21）: Claude が作業フォルダの履歴を `main` と `claude/project-thread-5yby9w` に push した（本人の許可あり）。GitHub の既定ブランチは `claude/project-thread-5yby9w`（最初に push したため）。気になれば GitHub の Settings → General → Default branch で `main` に変えてよい。
 3. Cloudflare の Workers & Pages → Create → Workers → GitHub から temotocho を選ぶ（本人が着手済み）。
 4. 設定: Build command `npm run build`、Deploy command `npx wrangler deploy`（どちらも初期値のまま）。本番ブランチ（Production branch）は `main` を選ぶ。必要なら環境変数 `NODE_VERSION` = `22`。
-5. デプロイ後に表示されるURL（例: `https://temotocho.<アカウント名>.workers.dev`）を Claude に伝える。Claude が site.config.json の baseUrl を書き換え、サイトマップと正規URLを本番に合わせる。
+5. 済: デプロイ後のURLを本人が伝え、Claude が baseUrl を書き換えた。
 
 以後の更新の流れ: Claude が作業フォルダ（/mnt/project-files/free-web-tools）で作業し、`npm run verify` が通ったら commit して GitHub の `main` に push する（作業フォルダの git に origin を登録済み）。作業用ブランチ `claude/project-thread-5yby9w` も同じ内容にそろえておく。Cloudflare は本番ブランチへの push を見て自動でビルドとデプロイをし直すので、本人の作業はない。force push はしない。
 
@@ -21,11 +23,11 @@ Claude は外部サービスへの登録・お金を使う操作・公開の手�
 - **サイト名**: 仮に「てもと帳」にしている。変えたければ伝えてください。
 - **独自ドメイン**（例: temotocho.com、年1,500〜3,000円程度＝推測）: お金がかかるので本人の判断。Google AdSense は `workers.dev` や `pages.dev` のようなサブドメインでは申請しにくい可能性がある（未確認）。広告申請（6）の前に決めるのがよい。
 
-## 2. Google Search Console に登録する
-公開後すぐ。検索で何回表示・クリックされたかが分かり、METRICS.md の元データになる。
-1. https://search.google.com/search-console を開き、プロパティを追加。
-2. 独自ドメインなら「ドメイン」（DNSで確認）、pages.dev なら「URLプレフィックス」を選ぶ。
-3. URLプレフィックスの場合、「HTMLファイル」での確認を選び、ダウンロードしたファイル（google◯◯◯.html）を Claude に渡せば、サイトに置いて公開し直す。
+## 2. Google Search Console に登録する（いま、いちばん先）
+検索で何回表示・クリックされたかが分かり、METRICS.md の元データになる。
+1. https://search.google.com/search-console を開き、「プロパティを追加」で **URLプレフィックス** を選び、`https://temotocho.ishidaman-ezu.workers.dev/` を入れる（workers.dev は自分のドメインではないので「ドメイン」は選べない）。
+2. 確認方法は **HTMLファイル** を選び、ダウンロードしたファイル（google◯◯◯.html）をこのチャンネルに送る。Claude がサイトの直下に置いて push し、Cloudflare が公開し直す。
+3. Claude から「置いた」と連絡が来たら、Search Console の画面で「確認」を押す。
 4. 確認できたら、左メニュー「サイトマップ」に `sitemap.xml` を送信。
 5. 週に1回くらい、「検索パフォーマンス」のツール別（ページ別）表示回数・クリック数をこのチャンネルに貼ってもらえると、Claude が METRICS.md に入れて優先度を決め直す。
 

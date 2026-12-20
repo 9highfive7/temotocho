@@ -59,3 +59,6 @@
 - やったこと: 本人が Cloudflare の Workers の作成画面（Build `npm run build`、Deploy `npx wrangler deploy`）で temotocho をつないだので、静的アセットだけの Workers として公開する `wrangler.jsonc`（dist/ を公開、404.html を見つからないページに使う、スクリプトなし）を追加。NEEDS_HUMAN 1 を Workers の手順に直した。
 - 結果: `npm run verify` 通過（テスト64件）。`npx wrangler deploy --dry-run` で dist の63ファイルを読み込めることを確認。wrangler は Cloudflare のビルドで npx が取ってくるので devDependency には足していない。
 - 学び: Cloudflare の Git 連携は Pages と Workers で画面が違う。Workers なら wrangler の設定ファイルがリポジトリに要る。
+- やったこと: 本人から本番URL https://temotocho.ishidaman-ezu.workers.dev を受け取り、site.config.json の baseUrl を書き換えた（サイトマップ15件・正規URL・robots.txt の Sitemap 行・構造化データが追従）。NEEDS_HUMAN 1 を済にし、2（Search Console）を URLプレフィックス＋HTMLファイル確認の手順に合わせた。
+- 結果: `npm run verify` 通過、dist に example.com が残っていないことを確認。この環境からは workers.dev に接続できず、公開後の表示は未確認。
+- 学び: baseUrl を1か所に集めておいたので、本番URLの反映は1行の変更で済んだ。
