@@ -68,3 +68,6 @@
 - やったこと: 本人が Cloudflare の Worker 名を temairazu に変え、wrangler.jsonc の name（temotocho）と食い違ってビルドが失敗したので、name を temairazu に直した。Cloudflare の本番ブランチは作業用ブランチ claude/project-thread-5yby9w になっているが、main と同じ内容を両方に push しているので動く。
 - 結果: `npm run verify` 通過。baseUrl は新URLが届くまで据え置き。
 - 学び: Workers の Git 連携では、Cloudflare 側の Worker 名と wrangler の name が一致しないとビルドが止まる。
+- やったこと: Cloudflare の改名で本番URLが https://temairazu.temairazu.workers.dev に変わったので、baseUrl と NEEDS_HUMAN（1と Search Console の手順）を新URLにした。
+- 結果: `npm run verify` 通過、dist に旧URLが残っていないことを確認。
+- 学び: workers.dev のURLは「Worker名.サブドメイン」なので、Worker名を変えるとURLも変わる。

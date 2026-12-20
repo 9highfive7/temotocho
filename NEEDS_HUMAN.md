@@ -6,7 +6,7 @@ Claude は外部サービスへの登録・お金を使う操作・公開の手�
 ---
 
 ## 1. 公開先を決めて、サイトを載せる — 済（2026-12-21）
-本番URL: https://temotocho.ishidaman-ezu.workers.dev （site.config.json の baseUrl、サイトマップ、正規URL、robots.txt の Sitemap 行をこのURLに合わせた）
+本番URL: https://temairazu.temairazu.workers.dev （site.config.json の baseUrl、サイトマップ、正規URL、robots.txt の Sitemap 行をこのURLに合わせた）
 
 **Cloudflare Workers**（静的アセットのみ、無料）で公開する。非公開のGitHubリポジトリのままでよい。Pages ではなく Workers の作成画面でつないだので、リポジトリ直下の `wrangler.jsonc` で設定している（name `temairazu`、`dist/` を公開、見つからないページは `404.html`、スクリプトなし）。
 
@@ -25,7 +25,7 @@ Claude は外部サービスへの登録・お金を使う操作・公開の手�
 
 ## 2. Google Search Console に登録する（いま、いちばん先）
 検索で何回表示・クリックされたかが分かり、METRICS.md の元データになる。
-1. https://search.google.com/search-console を開き、「プロパティを追加」で **URLプレフィックス** を選び、`https://temotocho.ishidaman-ezu.workers.dev/` を入れる（workers.dev は自分のドメインではないので「ドメイン」は選べない）。
+1. https://search.google.com/search-console を開き、「プロパティを追加」で **URLプレフィックス** を選び、`https://temairazu.temairazu.workers.dev/` を入れる（workers.dev は自分のドメインではないので「ドメイン」は選べない）。
 2. 確認方法は **HTMLファイル** を選び、ダウンロードしたファイル（google◯◯◯.html）をこのチャンネルに送る。Claude がサイトの直下に置いて push し、Cloudflare が公開し直す。
 3. Claude から「置いた」と連絡が来たら、Search Console の画面で「確認」を押す。
 4. 確認できたら、左メニュー「サイトマップ」に `sitemap.xml` を送信。

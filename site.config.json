@@ -2,7 +2,7 @@
   "name": "てまいらず",
   "tagline": "書類や手続きで迷う計算を、その場で片づける無料ツール集",
   "description": "履歴書の入学・卒業年、和暦と西暦、日数や営業日など、書類や手続きで迷いがちな計算をその場で片づける無料ツール集です。登録不要、入力内容はブラウザの外に送りません。",
-  "baseUrl": "https://temotocho.ishidaman-ezu.workers.dev",
+  "baseUrl": "https://temairazu.temairazu.workers.dev",
   "lang": "ja",
   "since": "2026"
 }
