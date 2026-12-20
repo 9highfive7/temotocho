@@ -86,7 +86,7 @@ ${body}
 <footer class="site-footer">
   <div class="wrap">
     <p>入力した内容はお使いのブラウザの中だけで計算し、どこにも送信しません。</p>
-    <p class="footer-links"><a href="${root}tools/">ツール一覧</a><a href="${root}about/">このサイトについて</a><a href="${root}privacy/">プライバシーポリシー</a></p>
+    <p class="footer-links"><a href="${root}tools/">ツール一覧</a><a href="${root}about/">このサイトについて</a><a href="${root}privacy/">プライバシーポリシー</a>${site.contactUrl ? `<a href="${esc(site.contactUrl)}" target="_blank" rel="noopener noreferrer">お問い合わせ（外部のフォーム）</a>` : ''}</p>
     <p class="copy">© ${site.since} ${esc(site.name)}</p>
   </div>
 </footer>
