@@ -20,8 +20,8 @@ Claude は外部サービスへの登録・お金を使う操作・公開の手�
 以後の更新の流れ: Claude が作業フォルダ（/mnt/project-files/free-web-tools）で作業し、`npm run verify` が通ったら commit して GitHub の `main` に push する（作業フォルダの git に origin を登録済み）。作業用ブランチ `claude/project-thread-5yby9w` も同じ内容にそろえておく。Cloudflare は本番ブランチへの push を見て自動でビルドとデプロイをし直すので、本人の作業はない。force push はしない。
 
 判断が要ること
-- **サイト名**: 仮に「てもと帳」にしている。変えたければ伝えてください。
-- **独自ドメイン**（例: temotocho.com、年1,500〜3,000円程度＝推測）: お金がかかるので本人の判断。Google AdSense は `workers.dev` や `pages.dev` のようなサブドメインでは申請しにくい可能性がある（未確認）。広告申請（6）の前に決めるのがよい。
+- **サイト名**: 済（2026-12-21）。本人が「てまいらず」に決めた。Cloudflare の Worker 名とサブドメインを変えたら、新しいURLを Claude に伝える（wrangler.jsonc の name と baseUrl を合わせる）。
+- **独自ドメイン**（例: temairazu.com、年1,500〜3,000円程度＝推測）: お金がかかるので本人の判断。Google AdSense は `workers.dev` や `pages.dev` のようなサブドメインでは申請しにくい可能性がある（未確認）。広告申請（6）の前に決めるのがよい。
 
 ## 2. Google Search Console に登録する（いま、いちばん先）
 検索で何回表示・クリックされたかが分かり、METRICS.md の元データになる。

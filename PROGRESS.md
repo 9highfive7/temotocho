@@ -62,3 +62,6 @@
 - やったこと: 本人から本番URL https://temotocho.ishidaman-ezu.workers.dev を受け取り、site.config.json の baseUrl を書き換えた（サイトマップ15件・正規URL・robots.txt の Sitemap 行・構造化データが追従）。NEEDS_HUMAN 1 を済にし、2（Search Console）を URLプレフィックス＋HTMLファイル確認の手順に合わせた。
 - 結果: `npm run verify` 通過、dist に example.com が残っていないことを確認。この環境からは workers.dev に接続できず、公開後の表示は未確認。
 - 学び: baseUrl を1か所に集めておいたので、本番URLの反映は1行の変更で済んだ。
+- やったこと: 本人がサイト名を「てまいらず」に決めたので、site.config.json の name と、about・privacy の本文と説明、CSS の見出しコメントを置きかえた（ヘッダー・title の接尾辞・フッター・構造化データは name から作られるので追従）。wrangler.jsonc の name と baseUrl は、本人が Cloudflare で Worker 名とサブドメインを変えて新URLが来るまで据え置き。
+- 結果: `npm run verify` 通過、dist に旧名が残っていないことを確認。
+- 学び: サイト名も1か所（site.config.json）に集めておくと、名前の変更が小さく済む。
