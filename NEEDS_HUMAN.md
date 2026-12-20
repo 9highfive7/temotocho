@@ -34,7 +34,10 @@ Claude は外部サービスへの登録・お金を使う操作・公開の手�
 
 （任意）Bing Webmaster Tools にも Search Console からインポートで登録できる。
 
-## 3. アクセス解析を入れる
+## 3. アクセス解析を入れる — 済（2026-12-21）
+本人が Cloudflare Web Analytics を作成し、Claude がスニペット（site.config.json の cloudflareAnalyticsToken）を全ページの body 末尾に入れ、プライバシーポリシーに追記した。数字は Cloudflare の管理画面の Web Analytics で見られる。
+
+（以下は導入前のメモ）
 おすすめは **Cloudflare Web Analytics**（無料・Cookieを使わないので同意バナーが不要＝推測、導入前に規約を確認）。Cloudflare Pages の管理画面で「Web Analytics」をオンにするだけで入る。
 - オンにしたら Claude に伝えてください。プライバシーポリシーに追記します。
 - Google アナリティクス（GA4）を使いたい場合は、測定ID（G-◯◯◯）を Claude に伝えれば組み込みとポリシーの更新をする。

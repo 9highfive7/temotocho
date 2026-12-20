@@ -74,3 +74,6 @@
 - やったこと: 本人から Search Console の確認用タグ（HTMLタグ方式）を受け取り、site.config.json に googleSiteVerification として入れ、build.mjs の共通の head で全ページに出すようにした。NEEDS_HUMAN 2 に途中経過を追記。
 - 結果: `npm run verify` 通過、HTML16ページすべてに確認用タグが入ったことを確認。デプロイ後に本人が Search Console で「確認」を押す。
 - 学び: 確認はHTMLファイルでなくタグでもよく、設定1か所で全ページに入れられる。
+- やったこと: 本人から Cloudflare Web Analytics のスニペットを受け取り、token を site.config.json（cloudflareAnalyticsToken）に入れ、build.mjs の共通レイアウトで全ページの body 末尾に出すようにした。プライバシーポリシーに「アクセス解析」の項（送られる情報、Cookie・ローカルストレージを使わないという Cloudflare の説明、入力内容は対象外、止め方）を追記し、改定日を入れた。NEEDS_HUMAN 3 を済に。
+- 結果: `npm run verify` 通過、HTML16ページすべてにスニペットが入ったことを確認。
+- 学び: 外部のIDやトークンは site.config.json に集め、空なら出さない形にしておくと、入れ替えや停止が1行で済む。

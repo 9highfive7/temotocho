@@ -90,7 +90,7 @@ ${body}
     <p class="copy">© ${site.since} ${esc(site.name)}</p>
   </div>
 </footer>
-${scripts}
+${scripts}${site.cloudflareAnalyticsToken ? `\n<!-- Cloudflare Web Analytics --><script type="module" src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='${JSON.stringify({ token: site.cloudflareAnalyticsToken })}'></script><!-- End Cloudflare Web Analytics -->` : ''}
 </body>
 </html>
 `;
