@@ -1,0 +1,43 @@
+<form id="form" novalidate>
+  <fieldset>
+    <legend>広さの入れ方</legend>
+    <div class="choices">
+      <label><input type="radio" name="mode" value="value" checked> 数値と単位で入れる</label>
+      <label><input type="radio" name="mode" value="size"> 部屋の縦と横（メートル）で入れる</label>
+    </div>
+  </fieldset>
+  <div class="row" id="valueBox">
+    <div class="field"><label for="v">広さ</label><input type="number" id="v" inputmode="decimal" min="0" step="any" value="25"></div>
+    <div class="field">
+      <label for="unit">単位</label>
+      <select id="unit"><option value="m2" selected>平米（㎡）</option><option value="tsubo">坪</option><option value="jo">畳（1畳＝1.62㎡）</option></select>
+    </div>
+  </div>
+  <div class="row" id="sizeBox" hidden>
+    <div class="field"><label for="w">縦（m）</label><input type="number" id="w" inputmode="decimal" min="0" step="any" value="3.64"></div>
+    <div class="field"><label for="h">横（m）</label><input type="number" id="h" inputmode="decimal" min="0" step="any" value="2.73"></div>
+  </div>
+  <div class="field">
+    <label for="price">価格（円・任意）</label>
+    <input type="number" id="price" inputmode="numeric" min="0" step="1" placeholder="例：35000000">
+    <span class="hint">入れると、この広さでの坪単価と平米単価を出します。</span>
+  </div>
+</form>
+
+<div class="result" id="result" aria-live="polite">
+  <p><span class="answer" id="answer"></span></p>
+  <div class="table-scroll">
+    <table>
+      <caption class="sr-only">換算結果</caption>
+      <tbody id="rows"></tbody>
+    </table>
+  </div>
+  <h3>畳の種類ごとの枚数</h3>
+  <div class="table-scroll">
+    <table>
+      <thead><tr><th scope="col">畳の種類</th><th scope="col" class="num">1枚の大きさ</th><th scope="col" class="num">1枚の面積</th><th scope="col" class="num">この広さだと</th></tr></thead>
+      <tbody id="types"></tbody>
+    </table>
+  </div>
+  <p class="result-note" id="detail"></p>
+</div>
