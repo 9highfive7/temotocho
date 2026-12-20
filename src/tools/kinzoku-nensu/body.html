@@ -1,0 +1,28 @@
+<form id="form" novalidate>
+  <div class="row">
+    <div class="field"><label for="start">入社日</label><input type="date" id="start" min="1940-01-01" max="2099-12-31" value="2020-04-01"></div>
+    <div class="field"><label for="end">終了日（今日・退職日など）</label><input type="date" id="end" min="1940-01-01" max="2099-12-31"></div>
+  </div>
+  <div class="choices">
+    <label><input type="checkbox" id="inclusive" checked> 入社日と終了日を両方とも在籍日に数える</label>
+  </div>
+  <span class="hint">4月1日入社・3月31日退職をちょうど◯年とする数え方です。外すと、終了日の前日までを在籍期間として数えます。</span>
+</form>
+
+<div class="result" id="result" aria-live="polite">
+  <p>勤続 <span class="answer" id="answer"></span></p>
+  <p class="result-note" id="detail"></p>
+  <div class="table-scroll">
+    <table>
+      <caption class="sr-only">1年未満の扱いと節目の日</caption>
+      <tbody id="rows"></tbody>
+    </table>
+  </div>
+  <h3>節目の日</h3>
+  <div class="table-scroll">
+    <table>
+      <thead><tr><th scope="col">節目</th><th scope="col">その日</th><th scope="col">状況</th></tr></thead>
+      <tbody id="miles"></tbody>
+    </table>
+  </div>
+</div>

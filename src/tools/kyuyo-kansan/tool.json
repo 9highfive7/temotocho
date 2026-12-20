@@ -5,7 +5,11 @@
   "lead": "時給・日給・月給・年収のどれか1つを入れると、残りの3つに直します。1日の労働時間、月の勤務日数や年間休日、賞与の月数をそろえて、条件の違う求人を同じものさしで比べられます。",
   "description": "時給・日給・月給・年収を相互に換算します。1日の労働時間、月の勤務日数（年間休日や週の勤務日数からも計算）、賞与の月数を指定でき、条件の違う求人を額面で比べられます。",
   "category": "work",
-  "related": ["taishoku-yukyu", "hizuke-keisan"],
+  "related": [
+    "taishoku-yukyu",
+    "kinzoku-nensu",
+    "hizuke-keisan"
+  ],
   "order": 50,
   "published": "2026-12-20"
 }
