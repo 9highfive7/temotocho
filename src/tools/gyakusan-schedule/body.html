@@ -1,0 +1,54 @@
+<form id="form" novalidate>
+  <div class="row">
+    <div class="field"><label for="deadline">締め切り日（提出日）</label><input type="date" id="deadline" min="1980-01-01" max="2099-12-31"></div>
+    <div class="field">
+      <label for="buffer">予備の日数（営業日）</label>
+      <input type="number" id="buffer" inputmode="numeric" min="0" max="60" value="1">
+    </div>
+  </div>
+  <div class="choices">
+    <label><input type="checkbox" id="useDeadline" checked> 締め切り当日も作業に使える</label>
+  </div>
+  <span class="hint">朝一番に提出する、郵送で前日に出すなど、当日に作業できないときはチェックを外します。</span>
+
+  <div class="field">
+    <span class="field-label" id="stepsLabel">工程（作業する順に、上から）</span>
+    <div class="table-scroll">
+      <table class="items" aria-labelledby="stepsLabel">
+        <thead><tr><th scope="col">工程の名前</th><th scope="col">かかる日数（営業日）</th><th scope="col"><span class="sr-only">操作</span></th></tr></thead>
+        <tbody id="items"></tbody>
+      </table>
+    </div>
+    <div class="actions"><button type="button" class="quiet" id="addItem">工程を追加</button></div>
+  </div>
+
+  <details id="offBox">
+    <summary>休みにする日</summary>
+    <div class="field">
+      <span class="field-label" id="closedLabel">休みの曜日</span>
+      <div class="choices" role="group" aria-labelledby="closedLabel" id="closed"></div>
+    </div>
+    <div class="choices">
+      <label><input type="checkbox" id="useHolidays" checked> 祝日・振替休日を休みにする</label>
+      <label><input type="checkbox" id="yearEnd"> 年末年始（12月29日〜1月3日）を休みにする</label>
+    </div>
+    <div class="field">
+      <label for="extra">ほかに休みにする日</label>
+      <input type="text" id="extra" placeholder="例：8/13、8/14、2027/5/6">
+      <span class="hint">日付は空白か読点で区切ります。「8/13」のように年を書かなければ、どの年のその日も休みとして扱います。</span>
+    </div>
+  </details>
+</form>
+
+<div class="result" id="result" aria-live="polite">
+  <p>最初の工程を始める日 <span class="answer" id="answer"></span></p>
+  <p class="result-note" id="detail"></p>
+  <div class="table-scroll">
+    <table>
+      <caption class="sr-only">工程ごとの期間</caption>
+      <thead><tr><th scope="col">工程</th><th scope="col">始める日</th><th scope="col">終える日</th><th scope="col">日数</th></tr></thead>
+      <tbody id="rows"></tbody>
+    </table>
+  </div>
+  <div class="actions"><button type="button" class="quiet copy-btn" id="copy">予定をコピー</button></div>
+</div>
