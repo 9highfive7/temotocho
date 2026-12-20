@@ -8,7 +8,7 @@ Claude は外部サービスへの登録・お金を使う操作・公開の手�
 ## 1. 公開先を決めて、サイトを載せる — 済（2026-12-21）
 本番URL: https://temotocho.ishidaman-ezu.workers.dev （site.config.json の baseUrl、サイトマップ、正規URL、robots.txt の Sitemap 行をこのURLに合わせた）
 
-**Cloudflare Workers**（静的アセットのみ、無料）で公開する。非公開のGitHubリポジトリのままでよい。Pages ではなく Workers の作成画面でつないだので、リポジトリ直下の `wrangler.jsonc` で設定している（name `temotocho`、`dist/` を公開、見つからないページは `404.html`、スクリプトなし）。
+**Cloudflare Workers**（静的アセットのみ、無料）で公開する。非公開のGitHubリポジトリのままでよい。Pages ではなく Workers の作成画面でつないだので、リポジトリ直下の `wrangler.jsonc` で設定している（name `temairazu`、`dist/` を公開、見つからないページは `404.html`、スクリプトなし）。
 
 手順（Cloudflare Workers の場合）
 1. 済（2026-12-21）: 本人が非公開リポジトリ https://github.com/9highfive7/temotocho を作成。

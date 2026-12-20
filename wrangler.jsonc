@@ -1,7 +1,7 @@
 // Cloudflare Workers の静的アセットとして dist/ を公開する設定。
 // Workers のスクリプト（main）は持たない。ビルドは npm run build、デプロイは npx wrangler deploy。
 {
-  "name": "temotocho",
+  "name": "temairazu",
   "compatibility_date": "2026-12-20",
   "assets": {
     "directory": "./dist",

@@ -65,3 +65,6 @@
 - やったこと: 本人がサイト名を「てまいらず」に決めたので、site.config.json の name と、about・privacy の本文と説明、CSS の見出しコメントを置きかえた（ヘッダー・title の接尾辞・フッター・構造化データは name から作られるので追従）。wrangler.jsonc の name と baseUrl は、本人が Cloudflare で Worker 名とサブドメインを変えて新URLが来るまで据え置き。
 - 結果: `npm run verify` 通過、dist に旧名が残っていないことを確認。
 - 学び: サイト名も1か所（site.config.json）に集めておくと、名前の変更が小さく済む。
+- やったこと: 本人が Cloudflare の Worker 名を temairazu に変え、wrangler.jsonc の name（temotocho）と食い違ってビルドが失敗したので、name を temairazu に直した。Cloudflare の本番ブランチは作業用ブランチ claude/project-thread-5yby9w になっているが、main と同じ内容を両方に push しているので動く。
+- 結果: `npm run verify` 通過。baseUrl は新URLが届くまで据え置き。
+- 学び: Workers の Git 連携では、Cloudflare 側の Worker 名と wrangler の name が一致しないとビルドが止まる。
