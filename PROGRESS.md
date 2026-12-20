@@ -48,3 +48,8 @@
 ### 現在地（セッションの区切り、2026-12-20）
 - ツール11本が完成（未公開）。次は BACKLOG 12「有給休暇の付与日数」。法律の表の値を一次資料で確かめてから作ること。
 - 本人待ち: NEEDS_HUMAN 1（公開先の連携）。これが済むまで Search Console・解析・広告は進まない。
+
+## 2026-12-21
+- やったこと: 本人が作った非公開リポジトリ https://github.com/9highfive7/temotocho に、作業フォルダの git 履歴（13コミット）をそのまま push した。push の前に `npm run verify`（テスト64件・ビルド・検査）が通ること、dist/ と node_modules/ が .gitignore で除外されていることを確認。作業フォルダの git に origin（このリポジトリ）を登録。
+- 結果: いまはブランチ `claude/project-thread-5yby9w` にある。Cloudflare Pages の本番ブランチにする `main` は本人の返事待ち。以後は「作業フォルダで作業 → verify → commit → push」で更新し、Cloudflare Pages が自動で公開し直す（NEEDS_HUMAN 1 に記載）。
+- 学び: 共有フォルダの git は safe.directory を `-c` で渡せば push まで動く。ただし fetch でほかのリポジトリから取り込む向きは safe.directory が効かないので、共有フォルダ側から push する向きで渡す。
