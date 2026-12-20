@@ -47,9 +47,9 @@ export async function loadTools() {
     .sort((a, b) => (a.order ?? 999) - (b.order ?? 999) || a.slug.localeCompare(b.slug));
 }
 
-function layout({ title, description, path, root, body, jsonld = [], scripts = '' }) {
+function layout({ title, seoTitle, description, path, root, body, jsonld = [], scripts = '' }) {
   const canonical = site.baseUrl.replace(/\/$/, '') + path;
-  const fullTitle = path === '/' ? `${site.name}｜${site.tagline}` : `${title}｜${site.name}`;
+  const fullTitle = path === '/' ? `${site.name}｜${site.tagline}` : `${seoTitle || title}｜${site.name}`;
   const ld = jsonld.map((o) => `<script type="application/ld+json">${JSON.stringify(o)}</script>`).join('\n');
   return `<!doctype html>
 <html lang="${site.lang}">
@@ -196,6 +196,7 @@ ${related.map((r) => `<li><a href="${root}tools/${r.slug}/"><span class="tool-na
       `tools/${t.slug}`,
       layout({
         title: t.title,
+        seoTitle: t.seoTitle,
         description: t.description,
         path: `/tools/${t.slug}/`,
         root,

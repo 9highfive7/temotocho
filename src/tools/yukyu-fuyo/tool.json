@@ -1,11 +1,16 @@
 {
   "slug": "yukyu-fuyo",
   "title": "有給休暇の付与日数",
+  "seoTitle": "有給休暇の付与日数（パートの比例付与・時効つき）",
   "h1": "有給休暇が何日もらえるか調べる（付与日と日数）",
   "lead": "入社日と週の勤務日数から、年次有給休暇がいつ・何日与えられるかを一覧で出します。パートやアルバイトの比例付与にも対応し、時効の2年で持てる日数の目安もわかります。",
   "description": "入社日と週の所定労働日数・労働時間から、年次有給休暇の付与日と日数を労働基準法の表どおりに一覧表示します。パート・アルバイトの比例付与、次の付与日、2年の時効を考えた保有日数の目安も出します。",
   "category": "work",
-  "related": ["kinzoku-nensu", "taishoku-yukyu", "hizuke-keisan"],
+  "related": [
+    "kinzoku-nensu",
+    "taishoku-yukyu",
+    "hizuke-keisan"
+  ],
   "order": 42,
   "published": "2026-12-21"
 }

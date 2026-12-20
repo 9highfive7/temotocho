@@ -1,11 +1,16 @@
 {
   "slug": "nenrei-keisan",
   "title": "年齢計算（満年齢・数え年）",
+  "seoTitle": "年齢計算（満年齢・数え年・生まれて何日目）",
   "h1": "年齢を計算する（満年齢・数え年・生まれてからの日数）",
   "lead": "生年月日と基準日から、満年齢と数え年、生まれてからの日数、次の誕生日までの日数を出します。書類の年齢欄や「◯月◯日時点の年齢」の確認に使えます。",
   "description": "生年月日から、今日や指定した日の満年齢・数え年を計算します。生まれてからの日数、次の誕生日と曜日、2月29日生まれの扱いにも対応。和暦の生年と干支も表示します。",
   "category": "date",
-  "related": ["wareki-seireki", "gakunen-hayami", "hizuke-keisan"],
+  "related": [
+    "wareki-seireki",
+    "gakunen-hayami",
+    "hizuke-keisan"
+  ],
   "order": 22,
   "published": "2026-12-20"
 }

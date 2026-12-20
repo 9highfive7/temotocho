@@ -1,11 +1,16 @@
 {
   "slug": "zenkaku-hankaku",
   "title": "全角・半角の変換と空白・改行の整理",
+  "seoTitle": "全角・半角の変換（カタカナ・英数字・改行と空白）",
   "h1": "全角・半角を変換し、余分な空白や改行を消す",
   "lead": "入力フォームで「全角で」「半角で」と言われたときや、PDFからコピーした文章の改行や空白が崩れたときに、貼りつけるだけで整えます。英数字だけ、カタカナだけといった部分的な変換もできます。",
   "description": "英数字・記号・スペース・カタカナを全角と半角のあいだで変換し、ひらがなをカタカナにします。PDFからコピーした文章の段落内の改行、日本語のあいだの空白、電話番号の横棒もまとめて整えます。",
   "category": "text",
-  "related": ["genkou-youshi", "rirekisho-gakureki", "wareki-seireki"],
+  "related": [
+    "genkou-youshi",
+    "rirekisho-gakureki",
+    "wareki-seireki"
+  ],
   "order": 62,
   "published": "2026-12-21"
 }
