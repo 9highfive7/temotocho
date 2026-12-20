@@ -1,0 +1,38 @@
+<form id="form" novalidate>
+  <div class="row">
+    <div class="field">
+      <label for="scheduled">1日の所定労働時間</label>
+      <input type="time" id="scheduled" value="08:00" step="60">
+      <span class="hint">会社で決まっている1日の勤務時間です。7時間30分なら 07:30。</span>
+    </div>
+  </div>
+  <div class="field">
+    <span class="field-label" id="daysLabel">日ごとの記録</span>
+    <div class="table-scroll">
+      <table class="items" aria-labelledby="daysLabel">
+        <thead><tr><th scope="col">日（メモ）</th><th scope="col">出勤</th><th scope="col">退勤</th><th scope="col">休憩（分）</th><th scope="col"><span class="sr-only">操作</span></th></tr></thead>
+        <tbody id="items"></tbody>
+      </table>
+    </div>
+    <div class="actions"><button type="button" class="quiet" id="addItem">日を追加</button></div>
+    <span class="hint">退勤が出勤より早い時刻なら、日付をまたいで翌日に退勤したものとして数えます。</span>
+  </div>
+</form>
+
+<div class="result" id="result" aria-live="polite">
+  <p>働いた時間の合計 <span class="answer" id="answer"></span></p>
+  <p class="result-note" id="detail"></p>
+  <div class="table-scroll">
+    <table>
+      <caption class="sr-only">合計</caption>
+      <tbody id="sums"></tbody>
+    </table>
+  </div>
+  <h3>日ごとの内訳</h3>
+  <div class="table-scroll">
+    <table>
+      <thead><tr><th scope="col">日</th><th scope="col">実労働</th><th scope="col">所定超え</th><th scope="col">8時間超え</th><th scope="col">深夜</th></tr></thead>
+      <tbody id="rows"></tbody>
+    </table>
+  </div>
+</div>
