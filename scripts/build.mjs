@@ -184,7 +184,10 @@ ${toolListHtml(tools, '../')}`,
 ${related.map((r) => `<li><a href="${root}tools/${r.slug}/"><span class="tool-name">${esc(r.title)}</span><span class="tool-desc">${esc(r.lead)}</span></a></li>`).join('\n')}
 </ul>
 </section>`
-      : '';
+      : `<section class="related" aria-labelledby="related-h">
+<h2 id="related-h">あわせて使えるツール</h2>
+<p>ほかのツールは<a href="${root}tools/">ツール一覧</a>から探せます。</p>
+</section>`;
     const catName = CATEGORIES.find((c) => c.id === t.category).name;
     write(
       `tools/${t.slug}`,

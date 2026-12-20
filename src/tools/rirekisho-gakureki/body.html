@@ -1,0 +1,92 @@
+<form id="form" novalidate>
+  <fieldset>
+    <legend>生年月日</legend>
+    <div class="row">
+      <div class="field"><label for="by">年</label><select id="by" name="by"></select></div>
+      <div class="field"><label for="bm">月</label><select id="bm" name="bm"></select></div>
+      <div class="field"><label for="bd">日</label><select id="bd" name="bd"></select></div>
+    </div>
+    <p class="hint" id="hayaumare" aria-live="polite"></p>
+  </fieldset>
+
+  <fieldset>
+    <legend>中学校のあと</legend>
+    <div class="row">
+      <div class="field">
+        <label for="high">進んだ学校</label>
+        <select id="high" name="high">
+          <option value="koko" selected>高等学校（3年）</option>
+          <option value="kosen">高等専門学校（5年）</option>
+          <option value="none">進学しない（中学校まで）</option>
+        </select>
+      </div>
+      <div class="field">
+        <label for="highRepeat">そこで留年した年数</label>
+        <select id="highRepeat" name="highRepeat"></select>
+      </div>
+    </div>
+  </fieldset>
+
+  <fieldset id="afterSet">
+    <legend>その次</legend>
+    <div class="row">
+      <div class="field">
+        <label for="after">進んだ学校</label>
+        <select id="after" name="after"></select>
+      </div>
+      <div class="field" id="senmonField" hidden>
+        <label for="senmonYears">専門学校の修業年数</label>
+        <select id="senmonYears" name="senmonYears">
+          <option value="1">1年</option>
+          <option value="2" selected>2年</option>
+          <option value="3">3年</option>
+          <option value="4">4年</option>
+        </select>
+      </div>
+    </div>
+    <div class="row" id="afterDetail">
+      <div class="field">
+        <label for="ronin">入学までの浪人の年数</label>
+        <select id="ronin" name="ronin"></select>
+      </div>
+      <div class="field">
+        <label for="afterRepeat">そこで留年した年数</label>
+        <select id="afterRepeat" name="afterRepeat"></select>
+      </div>
+      <div class="field" id="gradField">
+        <label for="grad">大学院</label>
+        <select id="grad" name="grad">
+          <option value="none" selected>進学しない</option>
+          <option value="master">修士課程（2年）</option>
+          <option value="doctor">修士課程＋博士後期課程（2年＋3年）</option>
+        </select>
+      </div>
+    </div>
+  </fieldset>
+
+  <fieldset>
+    <legend>年の書き方</legend>
+    <div class="choices">
+      <label><input type="radio" name="style" value="both" checked> 西暦と和暦</label>
+      <label><input type="radio" name="style" value="seireki"> 西暦だけ</label>
+      <label><input type="radio" name="style" value="wareki"> 和暦だけ</label>
+    </div>
+  </fieldset>
+</form>
+
+<div class="result" id="result" aria-live="polite">
+  <p>中学校の卒業は <span class="answer" id="answer"></span></p>
+  <div class="table-scroll">
+    <table>
+      <caption class="sr-only">入学と卒業の年月</caption>
+      <thead><tr><th scope="col">学校</th><th scope="col">入学</th><th scope="col">卒業・修了</th></tr></thead>
+      <tbody id="rows"></tbody>
+    </table>
+  </div>
+  <div class="field">
+    <label for="copyText">履歴書の学歴欄（中学校卒業から）</label>
+    <textarea id="copyText" readonly rows="8"></textarea>
+    <span class="hint">「〇〇」を正式な学校名に書きかえて使ってください。まだ来ていない卒業は「卒業見込み」にしています。</span>
+  </div>
+  <div class="actions"><button type="button" class="quiet copy-btn" id="copy">学歴欄をコピー</button></div>
+</div>
