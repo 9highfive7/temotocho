@@ -6,9 +6,9 @@
   "description": "西暦と和暦（令和・平成・昭和・大正・明治）を相互に変換します。2019年や1989年など改元の年は境目の日付も表示。今年の満年齢と干支がわかる早見表つきです。",
   "category": "date",
   "related": [
+    "nenrei-keisan",
     "gakunen-hayami",
-    "rirekisho-gakureki",
-    "hizuke-keisan"
+    "rirekisho-gakureki"
   ],
   "order": 20,
   "published": "2026-12-20"
