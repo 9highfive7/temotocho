@@ -10,12 +10,13 @@ Claude は外部サービスへの登録・お金を使う操作・公開の手�
 
 手順（Cloudflare Pages の場合）
 1. 済（2026-12-21）: 本人が非公開リポジトリ https://github.com/9highfive7/temotocho を作成。
-2. 済（2026-12-21）: Claude が作業フォルダの履歴をそのまま push した（いまはブランチ `claude/project-thread-5yby9w`。本番用の `main` を作るかは本人の返事待ち）。
+2. 済（2026-12-21）: Claude が作業フォルダの履歴をそのまま `main` ブランチに push した（本人の許可あり）。
+   - GitHub の既定ブランチは最初に push した `claude/project-thread-5yby9w` のままなので、Cloudflare で本番ブランチを選ぶときは `main` を選ぶ。気になれば GitHub の Settings → General → Default branch で `main` に変えてよい（変えなくても公開には影響しない）。
 3. Cloudflare のアカウントを作り（無料）、Workers & Pages → Create → Pages → 「Connect to Git」で temotocho を選ぶ。本番ブランチ（Production branch）は `main`。
 4. ビルド設定: フレームワーク「None」、Build command `npm run build`、Build output directory `dist`、環境変数 `NODE_VERSION` = `22`。
 5. 公開されたURL（例: `https://xxxx.pages.dev`）を Claude に伝える。Claude が site.config.json の baseUrl を書き換え、サイトマップと正規URLを本番に合わせる。
 
-以後の更新の流れ: Claude が作業フォルダ（/mnt/project-files/free-web-tools）で作業し、`npm run verify` が通ったら commit して GitHub に push する（作業フォルダの git に origin を登録済み）。Cloudflare Pages は本番ブランチへの push を見て自動で公開し直すので、本人の作業はない。force push はしない。
+以後の更新の流れ: Claude が作業フォルダ（/mnt/project-files/free-web-tools）で作業し、`npm run verify` が通ったら commit して GitHub の `main` に push する（作業フォルダの git に origin を登録済み）。Cloudflare Pages は本番ブランチへの push を見て自動で公開し直すので、本人の作業はない。force push はしない。
 
 判断が要ること
 - **サイト名**: 仮に「てもと帳」にしている。変えたければ伝えてください。

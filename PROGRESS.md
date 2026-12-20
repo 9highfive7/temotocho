@@ -53,3 +53,6 @@
 - やったこと: 本人が作った非公開リポジトリ https://github.com/9highfive7/temotocho に、作業フォルダの git 履歴（13コミット）をそのまま push した。push の前に `npm run verify`（テスト64件・ビルド・検査）が通ること、dist/ と node_modules/ が .gitignore で除外されていることを確認。作業フォルダの git に origin（このリポジトリ）を登録。
 - 結果: いまはブランチ `claude/project-thread-5yby9w` にある。Cloudflare Pages の本番ブランチにする `main` は本人の返事待ち。以後は「作業フォルダで作業 → verify → commit → push」で更新し、Cloudflare Pages が自動で公開し直す（NEEDS_HUMAN 1 に記載）。
 - 学び: 共有フォルダの git は safe.directory を `-c` で渡せば push まで動く。ただし fetch でほかのリポジトリから取り込む向きは safe.directory が効かないので、共有フォルダ側から push する向きで渡す。
+- やったこと: 本人の許可（「はい、mainにpushして」）を受けて、同じ履歴を `main` に push した（新規作成、force push なし）。以後の更新は `main` に push する。
+- 結果: GitHub の既定ブランチは `claude/project-thread-5yby9w` のまま（最初に push したため）。Cloudflare Pages では本番ブランチに `main` を選ぶよう NEEDS_HUMAN 1 に書いた。
+- 学び: 空のリポジトリでは最初に push したブランチが既定になる。本番用ブランチを先に push する。
