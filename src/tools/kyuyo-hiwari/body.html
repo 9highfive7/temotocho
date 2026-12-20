@@ -1,0 +1,71 @@
+<form id="form" novalidate>
+  <fieldset>
+    <legend>計算する月</legend>
+    <div class="choices">
+      <label><input type="radio" name="mode" value="join" checked> 入社した月</label>
+      <label><input type="radio" name="mode" value="leave"> 退職する月</label>
+    </div>
+  </fieldset>
+  <div class="row">
+    <div class="field"><label for="date" id="dateLabel">入社日</label><input type="date" id="date" min="1980-01-01" max="2099-12-31" value="2027-04-15"></div>
+    <div class="field">
+      <label for="salary">月給（円）</label>
+      <input type="number" id="salary" inputmode="numeric" min="1" max="100000000" step="1" value="300000">
+    </div>
+  </div>
+  <div class="row">
+    <div class="field">
+      <label for="closing">給与の締め日</label>
+      <select id="closing">
+        <option value="0" selected>末日</option>
+        <option value="5">5日</option>
+        <option value="10">10日</option>
+        <option value="15">15日</option>
+        <option value="20">20日</option>
+        <option value="25">25日</option>
+      </select>
+    </div>
+    <div class="field">
+      <label for="holidays">年間休日（日）</label>
+      <input type="number" id="holidays" inputmode="numeric" min="0" max="300" step="1" value="120">
+    </div>
+    <div class="field">
+      <label for="how">円未満の端数</label>
+      <select id="how">
+        <option value="down" selected>切り捨て</option>
+        <option value="round">四捨五入</option>
+        <option value="up">切り上げ</option>
+      </select>
+    </div>
+  </div>
+  <span class="hint">年間休日は、月平均の勤務日数（3つめの方式）を出すのに使います。求人票や就業規則に書かれています。</span>
+
+  <details id="offBox">
+    <summary>勤務しない日（2つめと3つめの方式で使います）</summary>
+    <div class="field">
+      <span class="field-label" id="closedLabel">休みの曜日</span>
+      <div class="choices" role="group" aria-labelledby="closedLabel" id="closed"></div>
+    </div>
+    <div class="choices">
+      <label><input type="checkbox" id="useHolidays" checked> 祝日・振替休日は勤務しない</label>
+      <label><input type="checkbox" id="yearEnd"> 12月29日〜1月3日は勤務しない</label>
+    </div>
+    <div class="field">
+      <label for="extra">ほかに勤務しない日</label>
+      <input type="text" id="extra" placeholder="例：2027/5/6、8/13">
+      <span class="hint">会社の休日を空白か読点で区切って書きます。年を書かない日付は、毎年の休日として数えます。</span>
+    </div>
+  </details>
+</form>
+
+<div class="result" id="result" aria-live="polite">
+  <p>暦日で割ると <span class="answer" id="answer"></span></p>
+  <p class="result-note" id="detail"></p>
+  <div class="table-scroll">
+    <table>
+      <caption class="sr-only">3つの方式の比較</caption>
+      <thead><tr><th scope="col">割り方</th><th scope="col">計算</th><th scope="col">日割りの額</th></tr></thead>
+      <tbody id="rows"></tbody>
+    </table>
+  </div>
+</div>
