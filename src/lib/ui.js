@@ -39,3 +39,22 @@ export function el(tag, attrs = {}, ...children) {
 }
 
 export const yen = (n) => n.toLocaleString('ja-JP');
+
+/**
+ * 「休みにする日」の入力（#closed, #useHolidays, #yearEnd, #extra）を用意し、
+ * 計算用の設定を返す関数を返す。
+ */
+export async function setupOffDays() {
+  const { WEEK, parseExtra } = await import('./calendar.js');
+  for (const w of [1, 2, 3, 4, 5, 6, 0]) {
+    const l = document.createElement('label');
+    l.innerHTML = `<input type="checkbox" name="closed" value="${w}"${w === 0 || w === 6 ? ' checked' : ''}> ${WEEK[w]}`;
+    $('#closed').append(l);
+  }
+  return (baseYear) => ({
+    closed: [...document.querySelectorAll('input[name="closed"]:checked')].map((c) => Number(c.value)),
+    holidays: $('#useHolidays').checked,
+    yearEnd: $('#yearEnd').checked,
+    extra: parseExtra($('#extra').value, baseYear),
+  });
+}

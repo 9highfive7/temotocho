@@ -205,3 +205,19 @@ summary { cursor: pointer; font-weight: 600; color: var(--ai); min-height: 2.75r
 details[open] summary { margin-bottom: var(--s2); }
 .result h3 { font-size: 0.9375rem; margin: var(--s3) 0 var(--s1); }
 .result ul { padding-left: 1.2em; font-size: 0.9375rem; font-variant-numeric: tabular-nums; }
+
+/* 月ごとのカレンダー */
+.cal { width: auto; min-width: 16rem; margin: 0 var(--s3) var(--s3) 0; display: inline-table; vertical-align: top; font-size: 0.875rem; }
+.cal caption { text-align: left; font-weight: 600; padding-bottom: var(--s1); }
+.cal th, .cal td { text-align: center; padding: 0.35em 0.5em; border: 1px solid var(--rule); }
+.cal thead th { border-bottom: 1px solid var(--rule); font-size: 0.8125rem; }
+.cal td.off { color: #8b93a1; background: #f1f3f5; }
+.cal td.leave { background: #fff3a8; font-weight: 600; }
+.cal td.last { background: var(--ai); color: #fff; font-weight: 700; }
+.cal td.retire { background: var(--marker); font-weight: 700; outline: 2px solid var(--ink); outline-offset: -2px; }
+.cal-legend { display: flex; flex-wrap: wrap; gap: var(--s2) var(--s4); font-size: 0.8125rem; color: var(--ink-2); }
+.cal-key::before { content: ""; display: inline-block; width: 0.9em; height: 0.9em; margin-right: 0.35em; vertical-align: -0.1em; border: 1px solid var(--rule); }
+.cal-key.last::before { background: var(--ai); }
+.cal-key.leave::before { background: #fff3a8; }
+.cal-key.retire::before { background: var(--marker); border: 2px solid var(--ink); }
+.cal-key.off::before { background: #f1f3f5; }

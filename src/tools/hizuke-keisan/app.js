@@ -1,5 +1,5 @@
-import { $ } from '../../lib/ui.js';
-import { WEEK, parse, iso, shift, label, addBusinessDays, daysBetween, countBusinessDays, holidaysIn, parseExtra } from './lib.js';
+import { $, setupOffDays } from '../../lib/ui.js';
+import { parse, iso, shift, label, addBusinessDays, daysBetween, countBusinessDays, holidaysIn } from './lib.js';
 
 const today = new Date();
 const todayIso = iso(new Date(Date.UTC(today.getFullYear(), today.getMonth(), today.getDate())));
@@ -7,23 +7,9 @@ $('#start').value = todayIso;
 $('#from').value = todayIso;
 $('#to').value = iso(shift(parse(todayIso), 30));
 
-// 休みの曜日のチェックボックス（月曜始まりで並べる）
-for (const w of [1, 2, 3, 4, 5, 6, 0]) {
-  const l = document.createElement('label');
-  l.innerHTML = `<input type="checkbox" name="closed" value="${w}"${w === 0 || w === 6 ? ' checked' : ''}> ${WEEK[w]}`;
-  $('#closed').append(l);
-}
+const opts = await setupOffDays();
 
 const val = (name) => document.querySelector(`input[name="${name}"]:checked`).value;
-
-function opts(baseYear) {
-  return {
-    closed: [...document.querySelectorAll('input[name="closed"]:checked')].map((c) => Number(c.value)),
-    holidays: $('#useHolidays').checked,
-    yearEnd: $('#yearEnd').checked,
-    extra: parseExtra($('#extra').value, baseYear),
-  };
-}
 
 function inRange(d) {
   return d && d.getUTCFullYear() >= 1980 && d.getUTCFullYear() <= 2099;

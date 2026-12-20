@@ -1,0 +1,42 @@
+<form id="form" novalidate>
+  <fieldset>
+    <legend>決まっている日</legend>
+    <div class="choices">
+      <label><input type="radio" name="mode" value="last" checked> 最終出社日が決まっている</label>
+      <label><input type="radio" name="mode" value="retire"> 退職日が決まっている</label>
+    </div>
+  </fieldset>
+  <div class="row">
+    <div class="field">
+      <label for="date" id="dateLabel">最終出社日</label>
+      <input type="date" id="date" min="1980-01-01" max="2099-12-31">
+    </div>
+    <div class="field">
+      <label for="days">残っている有給の日数</label>
+      <input type="number" id="days" inputmode="numeric" min="0" max="200" value="20">
+      <span class="hint">半日単位の残りは切り捨てて入れてください。</span>
+    </div>
+  </div>
+  <details id="offBox">
+    <summary>勤務しない日（有給を当てない日）</summary>
+    <div class="field">
+      <span class="field-label" id="closedLabel">休みの曜日</span>
+      <div class="choices" role="group" aria-labelledby="closedLabel" id="closed"></div>
+    </div>
+    <div class="choices">
+      <label><input type="checkbox" id="useHolidays" checked> 祝日・振替休日は休み</label>
+      <label><input type="checkbox" id="yearEnd"> 年末年始（12月29日〜1月3日）は休み</label>
+    </div>
+    <div class="field">
+      <label for="extra">ほかに会社が休みの日</label>
+      <input type="text" id="extra" placeholder="例：8/13 8/14 12/28">
+      <span class="hint">夏季休暇など、もともと会社が休みの日です。スペースや読点で区切ります。</span>
+    </div>
+  </details>
+</form>
+
+<div class="result" id="result" aria-live="polite">
+  <p id="answerLine"><span id="answerLabel">退職日は</span> <span class="answer" id="answer"></span></p>
+  <p class="result-note" id="detail"></p>
+  <div id="calendar"></div>
+</div>
