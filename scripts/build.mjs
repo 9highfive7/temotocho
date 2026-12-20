@@ -64,7 +64,7 @@ function layout({ title, description, path, root, body, jsonld = [], scripts = '
 <meta property="og:description" content="${esc(description)}">
 <meta property="og:url" content="${esc(canonical)}">
 <meta property="og:site_name" content="${esc(site.name)}">
-<meta name="twitter:card" content="summary">
+<meta name="twitter:card" content="summary">${site.googleSiteVerification ? `\n<meta name="google-site-verification" content="${esc(site.googleSiteVerification)}">` : ''}
 <link rel="icon" href="${root}assets/favicon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="${root}assets/style.css">
 ${ld}

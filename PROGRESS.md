@@ -71,3 +71,6 @@
 - やったこと: Cloudflare の改名で本番URLが https://temairazu.temairazu.workers.dev に変わったので、baseUrl と NEEDS_HUMAN（1と Search Console の手順）を新URLにした。
 - 結果: `npm run verify` 通過、dist に旧URLが残っていないことを確認。
 - 学び: workers.dev のURLは「Worker名.サブドメイン」なので、Worker名を変えるとURLも変わる。
+- やったこと: 本人から Search Console の確認用タグ（HTMLタグ方式）を受け取り、site.config.json に googleSiteVerification として入れ、build.mjs の共通の head で全ページに出すようにした。NEEDS_HUMAN 2 に途中経過を追記。
+- 結果: `npm run verify` 通過、HTML16ページすべてに確認用タグが入ったことを確認。デプロイ後に本人が Search Console で「確認」を押す。
+- 学び: 確認はHTMLファイルでなくタグでもよく、設定1か所で全ページに入れられる。

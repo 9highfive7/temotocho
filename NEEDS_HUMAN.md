@@ -24,6 +24,7 @@ Claude は外部サービスへの登録・お金を使う操作・公開の手�
 - **独自ドメイン**（例: temairazu.com、年1,500〜3,000円程度＝推測）: お金がかかるので本人の判断。Google AdSense は `workers.dev` や `pages.dev` のようなサブドメインでは申請しにくい可能性がある（未確認）。広告申請（6）の前に決めるのがよい。
 
 ## 2. Google Search Console に登録する（いま、いちばん先）
+途中経過（2026-12-21）: 本人が確認方法に「HTMLタグ」を選び、届いたタグを Claude が全ページの head に入れて push した（site.config.json の googleSiteVerification）。デプロイ後に Search Console で「確認」を押し、続けて 4 のサイトマップ送信へ。
 検索で何回表示・クリックされたかが分かり、METRICS.md の元データになる。
 1. https://search.google.com/search-console を開き、「プロパティを追加」で **URLプレフィックス** を選び、`https://temairazu.temairazu.workers.dev/` を入れる（workers.dev は自分のドメインではないので「ドメイン」は選べない）。
 2. 確認方法は **HTMLファイル** を選び、ダウンロードしたファイル（google◯◯◯.html）をこのチャンネルに送る。Claude がサイトの直下に置いて push し、Cloudflare が公開し直す。
