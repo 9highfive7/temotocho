@@ -56,3 +56,6 @@
 - やったこと: 本人の許可（「はい、mainにpushして」）を受けて、同じ履歴を `main` に push した（新規作成、force push なし）。以後の更新は `main` に push する。
 - 結果: GitHub の既定ブランチは `claude/project-thread-5yby9w` のまま（最初に push したため）。Cloudflare Pages では本番ブランチに `main` を選ぶよう NEEDS_HUMAN 1 に書いた。
 - 学び: 空のリポジトリでは最初に push したブランチが既定になる。本番用ブランチを先に push する。
+- やったこと: 本人が Cloudflare の Workers の作成画面（Build `npm run build`、Deploy `npx wrangler deploy`）で temotocho をつないだので、静的アセットだけの Workers として公開する `wrangler.jsonc`（dist/ を公開、404.html を見つからないページに使う、スクリプトなし）を追加。NEEDS_HUMAN 1 を Workers の手順に直した。
+- 結果: `npm run verify` 通過（テスト64件）。`npx wrangler deploy --dry-run` で dist の63ファイルを読み込めることを確認。wrangler は Cloudflare のビルドで npx が取ってくるので devDependency には足していない。
+- 学び: Cloudflare の Git 連携は Pages と Workers で画面が違う。Workers なら wrangler の設定ファイルがリポジトリに要る。

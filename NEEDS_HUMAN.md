@@ -6,21 +6,20 @@ Claude は外部サービスへの登録・お金を使う操作・公開の手�
 ---
 
 ## 1. 公開先を決めて、サイトを載せる（いちばん先）
-おすすめは **Cloudflare Pages**（無料。非公開のGitHubリポジトリのままでも公開できる）。GitHub Pages は無料プランだと公開リポジトリが必要。
+**Cloudflare Workers**（静的アセットのみ、無料）で公開する。非公開のGitHubリポジトリのままでよい。Pages ではなく Workers の作成画面でつないだので、リポジトリ直下の `wrangler.jsonc` で設定している（name `temotocho`、`dist/` を公開、見つからないページは `404.html`、スクリプトなし）。
 
-手順（Cloudflare Pages の場合）
+手順（Cloudflare Workers の場合）
 1. 済（2026-12-21）: 本人が非公開リポジトリ https://github.com/9highfive7/temotocho を作成。
-2. 済（2026-12-21）: Claude が作業フォルダの履歴をそのまま `main` ブランチに push した（本人の許可あり）。
-   - GitHub の既定ブランチは最初に push した `claude/project-thread-5yby9w` のままなので、Cloudflare で本番ブランチを選ぶときは `main` を選ぶ。気になれば GitHub の Settings → General → Default branch で `main` に変えてよい（変えなくても公開には影響しない）。
-3. Cloudflare のアカウントを作り（無料）、Workers & Pages → Create → Pages → 「Connect to Git」で temotocho を選ぶ。本番ブランチ（Production branch）は `main`。
-4. ビルド設定: フレームワーク「None」、Build command `npm run build`、Build output directory `dist`、環境変数 `NODE_VERSION` = `22`。
-5. 公開されたURL（例: `https://xxxx.pages.dev`）を Claude に伝える。Claude が site.config.json の baseUrl を書き換え、サイトマップと正規URLを本番に合わせる。
+2. 済（2026-12-21）: Claude が作業フォルダの履歴を `main` と `claude/project-thread-5yby9w` に push した（本人の許可あり）。GitHub の既定ブランチは `claude/project-thread-5yby9w`（最初に push したため）。気になれば GitHub の Settings → General → Default branch で `main` に変えてよい。
+3. Cloudflare の Workers & Pages → Create → Workers → GitHub から temotocho を選ぶ（本人が着手済み）。
+4. 設定: Build command `npm run build`、Deploy command `npx wrangler deploy`（どちらも初期値のまま）。本番ブランチ（Production branch）は `main` を選ぶ。必要なら環境変数 `NODE_VERSION` = `22`。
+5. デプロイ後に表示されるURL（例: `https://temotocho.<アカウント名>.workers.dev`）を Claude に伝える。Claude が site.config.json の baseUrl を書き換え、サイトマップと正規URLを本番に合わせる。
 
-以後の更新の流れ: Claude が作業フォルダ（/mnt/project-files/free-web-tools）で作業し、`npm run verify` が通ったら commit して GitHub の `main` に push する（作業フォルダの git に origin を登録済み）。Cloudflare Pages は本番ブランチへの push を見て自動で公開し直すので、本人の作業はない。force push はしない。
+以後の更新の流れ: Claude が作業フォルダ（/mnt/project-files/free-web-tools）で作業し、`npm run verify` が通ったら commit して GitHub の `main` に push する（作業フォルダの git に origin を登録済み）。作業用ブランチ `claude/project-thread-5yby9w` も同じ内容にそろえておく。Cloudflare は本番ブランチへの push を見て自動でビルドとデプロイをし直すので、本人の作業はない。force push はしない。
 
 判断が要ること
 - **サイト名**: 仮に「てもと帳」にしている。変えたければ伝えてください。
-- **独自ドメイン**（例: temotocho.com、年1,500〜3,000円程度＝推測）: お金がかかるので本人の判断。Google AdSense は `pages.dev` のようなサブドメインでは申請しにくい可能性がある（未確認）。広告申請（6）の前に決めるのがよい。
+- **独自ドメイン**（例: temotocho.com、年1,500〜3,000円程度＝推測）: お金がかかるので本人の判断。Google AdSense は `workers.dev` や `pages.dev` のようなサブドメインでは申請しにくい可能性がある（未確認）。広告申請（6）の前に決めるのがよい。
 
 ## 2. Google Search Console に登録する
 公開後すぐ。検索で何回表示・クリックされたかが分かり、METRICS.md の元データになる。
