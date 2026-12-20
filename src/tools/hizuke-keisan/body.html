@@ -1,0 +1,59 @@
+<form id="form" novalidate>
+  <fieldset>
+    <legend>計算すること</legend>
+    <div class="choices">
+      <label><input type="radio" name="mode" value="after" checked> ◯日後・◯日前の日付</label>
+      <label><input type="radio" name="mode" value="between"> 2つの日付の間の日数</label>
+    </div>
+  </fieldset>
+
+  <div id="afterBox">
+    <div class="row">
+      <div class="field"><label for="start">開始日</label><input type="date" id="start" min="1980-01-01" max="2099-12-31"></div>
+      <div class="field"><label for="n">日数</label><input type="number" id="n" inputmode="numeric" min="0" max="10000" value="10"></div>
+      <div class="field">
+        <label for="dir">向き</label>
+        <select id="dir"><option value="1" selected>後</option><option value="-1">前</option></select>
+      </div>
+    </div>
+    <div class="field">
+      <span class="field-label" id="countLabel">数え方</span>
+      <div class="choices" role="radiogroup" aria-labelledby="countLabel">
+        <label><input type="radio" name="count" value="calendar" checked> 土日も含めて数える</label>
+        <label><input type="radio" name="count" value="business"> 営業日で数える</label>
+      </div>
+      <span class="hint">開始日は数えず、翌日を1日目とします（営業日も同じ）。</span>
+    </div>
+  </div>
+
+  <div id="betweenBox" hidden>
+    <div class="row">
+      <div class="field"><label for="from">開始日</label><input type="date" id="from" min="1980-01-01" max="2099-12-31"></div>
+      <div class="field"><label for="to">終了日</label><input type="date" id="to" min="1980-01-01" max="2099-12-31"></div>
+    </div>
+    <div class="choices"><label><input type="checkbox" id="includeStart"> 開始日も1日目として数える</label></div>
+  </div>
+
+  <details id="offBox">
+    <summary>休みにする日（営業日の計算で使います）</summary>
+    <div class="field">
+      <span class="field-label" id="closedLabel">休みの曜日</span>
+      <div class="choices" role="group" aria-labelledby="closedLabel" id="closed"></div>
+    </div>
+    <div class="choices">
+      <label><input type="checkbox" id="useHolidays" checked> 祝日・振替休日を休みにする</label>
+      <label><input type="checkbox" id="yearEnd"> 年末年始（12月29日〜1月3日）を休みにする</label>
+    </div>
+    <div class="field">
+      <label for="extra">ほかに休みにする日</label>
+      <input type="text" id="extra" placeholder="例：8/13 8/14 2027/1/4">
+      <span class="hint">スペースや読点で区切って入れます。年を省くと毎年その日を休みにします。</span>
+    </div>
+  </details>
+</form>
+
+<div class="result" id="result" aria-live="polite">
+  <p><span class="answer" id="answer"></span></p>
+  <p class="result-note" id="detail"></p>
+  <div id="skipBox"></div>
+</div>

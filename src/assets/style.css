@@ -199,3 +199,9 @@ tr.mark td { background: #fff8cc; }
 .row > form.field { flex: 1 1 16rem; margin-bottom: 0; }
 .result-line { margin: var(--s3) 0 var(--s1); min-height: 2.25rem; }
 .table-title { margin-top: 0; font-size: 1.0625rem; }
+
+details { border-top: 1px solid var(--rule); margin-top: var(--s3); padding-top: var(--s2); }
+summary { cursor: pointer; font-weight: 600; color: var(--ai); min-height: 2.75rem; display: flex; align-items: center; }
+details[open] summary { margin-bottom: var(--s2); }
+.result h3 { font-size: 0.9375rem; margin: var(--s3) 0 var(--s1); }
+.result ul { padding-left: 1.2em; font-size: 0.9375rem; font-variant-numeric: tabular-nums; }
