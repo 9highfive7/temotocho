@@ -1,7 +1,7 @@
 // 静的サイトのビルド。依存なし。src/ を読み dist/ に書き出す。
 import { readFileSync, writeFileSync, mkdirSync, rmSync, readdirSync, existsSync, cpSync, statSync } from 'node:fs';
 import { join, dirname } from 'node:path';
-import { fileURLToPath } from 'node:url';
+import { fileURLToPath, pathToFileURL } from 'node:url';
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..');
 const SRC = join(ROOT, 'src');
@@ -25,21 +25,24 @@ export function esc(s) {
     .replaceAll('"', '&quot;');
 }
 
-export function loadTools() {
+export async function loadTools() {
   const dir = join(SRC, 'tools');
   if (!existsSync(dir)) return [];
-  return readdirSync(dir)
-    .filter((d) => statSync(join(dir, d)).isDirectory())
-    .map((slug) => {
-      const meta = JSON.parse(readFileSync(join(dir, slug, 'tool.json'), 'utf8'));
-      if (meta.slug !== slug) throw new Error(`tool.json の slug (${meta.slug}) がフォルダ名 (${slug}) と違います`);
-      return {
-        ...meta,
-        dir: join(dir, slug),
-        body: readFileSync(join(dir, slug, 'body.html'), 'utf8'),
-        guide: readFileSync(join(dir, slug, 'guide.html'), 'utf8'),
-      };
-    })
+  const tools = [];
+  for (const slug of readdirSync(dir).filter((d) => statSync(join(dir, d)).isDirectory())) {
+    const meta = JSON.parse(readFileSync(join(dir, slug, 'tool.json'), 'utf8'));
+    if (meta.slug !== slug) throw new Error(`tool.json の slug (${meta.slug}) がフォルダ名 (${slug}) と違います`);
+    let body = readFileSync(join(dir, slug, 'body.html'), 'utf8');
+    // prerender.mjs があれば、<!--key--> をビルド時に生成したHTMLで埋める（検索エンジン向けに表などを静的に出す）
+    const pre = join(dir, slug, 'prerender.mjs');
+    if (existsSync(pre)) {
+      const mod = await import(pathToFileURL(pre).href);
+      const parts = mod.render({ thisYear: new Date().getFullYear() });
+      for (const [k, v] of Object.entries(parts)) body = body.replace(`<!--${k}-->`, v);
+    }
+    tools.push({ ...meta, dir: join(dir, slug), body, guide: readFileSync(join(dir, slug, 'guide.html'), 'utf8') });
+  }
+  return tools
     .filter((t) => !t.draft)
     .sort((a, b) => (a.order ?? 999) - (b.order ?? 999) || a.slug.localeCompare(b.slug));
 }
@@ -126,8 +129,8 @@ function write(path, html) {
   writeFileSync(file, html);
 }
 
-export function build() {
-  const tools = loadTools();
+export async function build() {
+  const tools = await loadTools();
   const bySlug = Object.fromEntries(tools.map((t) => [t.slug, t]));
   for (const t of tools) {
     if (!CATEGORIES.some((c) => c.id === t.category)) throw new Error(`${t.slug}: 不明なカテゴリ ${t.category}`);
@@ -228,7 +231,7 @@ ${relatedHtml}
       }),
     );
     for (const f of readdirSync(t.dir)) {
-      if (f.endsWith('.js')) cpSync(join(t.dir, f), join(DIST, 'tools', t.slug, f));
+      if (f.endsWith('.js') && f !== 'prerender.mjs') cpSync(join(t.dir, f), join(DIST, 'tools', t.slug, f));
     }
   }
 
@@ -287,6 +290,6 @@ ${urls.map((u) => `  <url><loc>${base}${u.loc}</loc><lastmod>${u.lastmod}</lastm
 }
 
 if (import.meta.url === `file://${process.argv[1]}`) {
-  const r = build();
+  const r = await build();
   console.log(`build ok: ツール${r.tools}本 / サイトマップ${r.pages}件 → dist/`);
 }

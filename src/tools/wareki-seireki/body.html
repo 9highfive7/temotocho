@@ -1,0 +1,37 @@
+<div class="row">
+  <form class="field" id="fromSeireki" novalidate>
+    <label for="sy">西暦から和暦へ</label>
+    <input type="number" id="sy" inputmode="numeric" min="1868" max="2100" value="" placeholder="例：1995">
+    <span class="hint">1868年から2100年まで</span>
+    <p class="result-line" aria-live="polite"><span class="answer" id="sAnswer"></span></p>
+    <p class="result-note" id="sNote"></p>
+  </form>
+  <form class="field" id="fromWareki" novalidate>
+    <span class="field-label" id="wLabel">和暦から西暦へ</span>
+    <div class="row" role="group" aria-labelledby="wLabel">
+      <div class="field">
+        <label class="sr-only" for="we">元号</label>
+        <select id="we">
+          <option>令和</option><option selected>平成</option><option>昭和</option><option>大正</option><option>明治</option>
+        </select>
+      </div>
+      <div class="field">
+        <label class="sr-only" for="wy">年</label>
+        <input type="number" id="wy" inputmode="numeric" min="1" max="99" placeholder="例：7（元年は1）">
+      </div>
+    </div>
+    <p class="result-line" aria-live="polite"><span class="answer" id="wAnswer"></span></p>
+    <p class="result-note" id="wNote"></p>
+  </form>
+</div>
+
+<div class="result" id="tableBox">
+  <h2 class="table-title" id="tableTitle"><!--title--></h2>
+  <p class="result-note" id="tableNote"><!--note--></p>
+  <div class="table-scroll">
+    <table aria-labelledby="tableTitle">
+      <thead><tr><th scope="col">生まれ年（西暦）</th><th scope="col">和暦</th><th scope="col">干支</th><th scope="col" class="num">誕生日前</th><th scope="col" class="num">誕生日以降</th></tr></thead>
+      <tbody id="rows"><!--rows--></tbody>
+    </table>
+  </div>
+</div>

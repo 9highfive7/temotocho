@@ -2,6 +2,7 @@
 import { readFileSync, readdirSync, statSync, existsSync } from 'node:fs';
 import { join, dirname, relative, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { execFileSync } from 'node:child_process';
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..');
 const DIST = join(ROOT, 'dist');
@@ -66,6 +67,15 @@ for (const file of htmlFiles) {
     if (!/<script type="module" src="\.\/app\.js">/.test(html)) err(file, 'app.js が読み込まれていません');
     const text = html.replace(/<script[\s\S]*?<\/script>/g, '').replace(/<[^>]+>/g, '').replace(/\s+/g, '');
     if (text.length < 1200) err(file, `本文が短すぎます（${text.length}字）。中身の薄いページにしない`);
+  }
+}
+
+// JavaScript の構文チェック（ブラウザで読むモジュールも node --check で確かめる）
+for (const file of files.filter((f) => f.endsWith('.js'))) {
+  try {
+    execFileSync(process.execPath, ['--check', '--input-type=module'], { input: readFileSync(file) , stdio: ['pipe', 'pipe', 'pipe'] });
+  } catch (e) {
+    err(file, `構文エラー: ${String(e.stderr).split('\n').slice(0, 5).join(' ')}`);
   }
 }
 

@@ -194,3 +194,8 @@ tr.mark td { background: #fff8cc; }
   body { background: #fff; }
 }
 @media (prefers-reduced-motion: reduce) { * { scroll-behavior: auto !important; transition: none !important; } }
+
+/* 2つの入力を横に並べるツール */
+.row > form.field { flex: 1 1 16rem; margin-bottom: 0; }
+.result-line { margin: var(--s3) 0 var(--s1); min-height: 2.25rem; }
+.table-title { margin-top: 0; font-size: 1.0625rem; }
