@@ -1,0 +1,34 @@
+<form id="form" novalidate>
+  <div class="row">
+    <div class="field"><label for="hire">入社日（雇われた日）</label><input type="date" id="hire" min="1960-01-01" max="2099-12-31" value="2024-04-01"></div>
+    <div class="field"><label for="base">基準日（今日など）</label><input type="date" id="base" min="1960-01-01" max="2099-12-31"></div>
+  </div>
+  <div class="field">
+    <label for="days">決められた勤務日数</label>
+    <select id="days">
+      <option value="full" selected>週5日以上（年217日以上）</option>
+      <option value="w4">週4日（年169〜216日）</option>
+      <option value="w3">週3日（年121〜168日）</option>
+      <option value="w2">週2日（年73〜120日）</option>
+      <option value="w1">週1日（年48〜72日）</option>
+      <option value="none">年47日以下</option>
+    </select>
+    <span class="hint">シフト制などで週の日数が決まっていない場合は、1年間の勤務日数のほうで選びます。</span>
+  </div>
+  <div class="choices">
+    <label><input type="checkbox" id="hours30"> 週の勤務時間が30時間以上</label>
+  </div>
+  <span class="hint">週4日でも1日8時間（週32時間）なら、週5日の人と同じ日数になります。</span>
+</form>
+
+<div class="result" id="result" aria-live="polite">
+  <p>次の付与 <span class="answer" id="answer"></span></p>
+  <p class="result-note" id="detail"></p>
+  <div class="table-scroll">
+    <table>
+      <caption class="sr-only">付与日と日数の一覧</caption>
+      <thead><tr><th scope="col">付与日</th><th scope="col">勤続</th><th scope="col">日数</th><th scope="col">状況</th></tr></thead>
+      <tbody id="rows"></tbody>
+    </table>
+  </div>
+</div>
