@@ -47,4 +47,4 @@
 - `npm test` … ロジックのユニットテスト（node:test、依存なし）
 - `npm run build` … `dist/` に静的サイトを出力
 - `npm run check` … `dist/` の検査（内部リンク切れ、メタ情報、サイトマップ、関連リンク）
-- `npm run verify` … test + build + check をまとめて実行（コミット前に必ず通す）
+- `npm run verify` … test + build + check + HTML入れ子チェック + 説明文の重複チェックをまとめて実行（コミット前に必ず通す）

@@ -226,3 +226,14 @@ details[open] summary { margin-bottom: var(--s2); }
 .items td { padding: var(--s1) var(--s1); border-bottom: 0; }
 .items input, .items select { min-width: 5.5rem; }
 .items .i-name { min-width: 8rem; }
+
+/* スマホ幅の調整 */
+.row > .field { min-width: 0; }
+input[type="date"] { display: block; min-width: 0; -webkit-appearance: none; appearance: none; text-align: left; }
+@media (max-width: 480px) {
+  body { font-size: 1rem; }
+  h1 { font-size: 1.5rem; }
+  .answer { font-size: 1.3rem; }
+  th, td { padding: 6px 8px; font-size: 0.9375rem; }
+  .site-header nav { gap: var(--s3); }
+}

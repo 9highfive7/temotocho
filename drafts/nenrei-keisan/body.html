@@ -1,0 +1,26 @@
+<form id="form" novalidate>
+  <fieldset>
+    <legend>生年月日</legend>
+    <div class="row">
+      <div class="field"><label for="by">年</label><select id="by"></select></div>
+      <div class="field"><label for="bm">月</label><select id="bm"></select></div>
+      <div class="field"><label for="bd">日</label><select id="bd"></select></div>
+    </div>
+  </fieldset>
+  <div class="field">
+    <label for="ref">基準日</label>
+    <input type="date" id="ref" min="1900-01-01" max="2200-12-31">
+    <span class="hint">最初は今日です。「2027年4月1日時点の年齢」のように、別の日でも調べられます。</span>
+  </div>
+</form>
+
+<div class="result" id="result" aria-live="polite">
+  <p>満年齢は <span class="answer" id="answer"></span></p>
+  <div class="table-scroll">
+    <table>
+      <caption class="sr-only">年齢の詳細</caption>
+      <tbody id="rows"></tbody>
+    </table>
+  </div>
+  <p class="result-note" id="detail"></p>
+</div>

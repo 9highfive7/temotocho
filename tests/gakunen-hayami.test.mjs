@@ -33,5 +33,6 @@ test('生まれた期間と表', () => {
   assert.deepEqual(birthRange(1, 2026), { from: [2019, 4, 2], to: [2020, 4, 1] });
   const t = table(2026);
   assert.equal(t.length, 19);
+  assert.equal(t.find((r) => r.g === 7).age, 13);
   assert.match(rowsHtml(2026), /小学1年生<\/th><td>2019年（平成31年）4月2日<\/td><td>2020年（令和2年）4月1日/);
 });

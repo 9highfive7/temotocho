@@ -35,7 +35,7 @@ export function table(fy, from = -2, to = 16) {
   const rows = [];
   for (let g = from; g <= to; g++) {
     const r = birthRange(g, fy);
-    rows.push({ g, name: gradeName(g).replace('（幼稚園3年保育の1年目）', ''), from: fmtYmd(r.from), to: fmtYmd(r.to) });
+    rows.push({ g, name: gradeName(g).replace('（幼稚園3年保育の1年目）', ''), from: fmtYmd(r.from), to: fmtYmd(r.to), age: g + 6 });
   }
   return rows;
 }

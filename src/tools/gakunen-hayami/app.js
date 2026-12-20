@@ -30,7 +30,7 @@ function render() {
   $('#detail').textContent = parts.join('');
 
   if ($('#rows').dataset.fy !== String(fy)) {
-    $('#rows').innerHTML = table(fy).map((r) => `<tr data-g="${r.g}"><th scope="row">${r.name}</th><td>${r.from}</td><td>${r.to}</td></tr>`).join('');
+    $('#rows').innerHTML = table(fy).map((r) => `<tr data-g="${r.g}"><th scope="row">${r.name}</th><td>${r.from}</td><td>${r.to}</td><td class="num">${r.age}歳</td></tr>`).join('');
     $('#rows').dataset.fy = String(fy);
     $('#tableTitle').textContent = `${fy}年度の学年早見表`;
   }
