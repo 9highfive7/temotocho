@@ -1,0 +1,57 @@
+<form id="form" novalidate>
+  <div class="row">
+    <div class="field">
+      <label for="total">支払いの合計（円）</label>
+      <input type="number" id="total" inputmode="numeric" min="1" max="100000000" step="1" value="32000">
+    </div>
+    <div class="field">
+      <label for="unit">集める金額の単位</label>
+      <select id="unit">
+        <option value="1">1円</option>
+        <option value="10">10円</option>
+        <option value="100" selected>100円</option>
+        <option value="500">500円</option>
+        <option value="1000">1000円</option>
+      </select>
+    </div>
+    <div class="field">
+      <label for="how">端数の扱い</label>
+      <select id="how">
+        <option value="up" selected>切り上げ（少し多めに集める）</option>
+        <option value="down">切り捨て（足りない分は誰かが出す）</option>
+        <option value="round">四捨五入</option>
+      </select>
+    </div>
+  </div>
+
+  <div class="field">
+    <span class="field-label" id="groupsLabel">払う人の区分</span>
+    <div class="table-scroll">
+      <table class="items" aria-labelledby="groupsLabel">
+        <thead><tr><th scope="col">区分</th><th scope="col">人数</th><th scope="col">払い方</th><th scope="col">比率・金額</th><th scope="col"><span class="sr-only">操作</span></th></tr></thead>
+        <tbody id="items"></tbody>
+      </table>
+    </div>
+    <div class="actions"><button type="button" class="quiet" id="addItem">区分を追加</button></div>
+    <span class="hint">比率は、ふつうの人を1として、多めなら1.5、半分なら0.5のように入れます。「金額」にすると、その区分の人は1人あたりその金額だけ払い、残りをほかの人で割ります。</span>
+  </div>
+
+  <div class="field">
+    <label for="host">端数を調整する幹事の区分</label>
+    <select id="host"></select>
+    <span class="hint">選んだ区分のうち1人（幹事）が、余りを受け取らずに安く払うか、不足分を多めに払って、ぴったり合わせます。</span>
+  </div>
+</form>
+
+<div class="result" id="result" aria-live="polite">
+  <p>集める合計 <span class="answer" id="answer"></span></p>
+  <p class="result-note" id="detail"></p>
+  <div class="table-scroll">
+    <table>
+      <caption class="sr-only">区分ごとの金額</caption>
+      <thead><tr><th scope="col">区分</th><th scope="col">1人あたり</th><th scope="col">人数</th><th scope="col">小計</th></tr></thead>
+      <tbody id="rows"></tbody>
+    </table>
+  </div>
+  <div class="actions"><button type="button" class="quiet copy-btn" id="copy">金額をコピー</button></div>
+</div>
