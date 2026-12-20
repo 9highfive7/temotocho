@@ -1,0 +1,47 @@
+<form id="form" novalidate>
+  <div class="field">
+    <label for="text">整えたい文章</label>
+    <textarea id="text" rows="8" placeholder="ここに文章を貼りつけてください。">ﾔﾏﾀﾞ ﾀﾛｳ
+東京都千代田区１－２－３　
+電話 ０９０ー１２３４ー５６７８</textarea>
+    <span class="hint">入力した文章はこのページの中だけで変換し、どこにも送りません。</span>
+  </div>
+  <fieldset>
+    <legend>変換の向き</legend>
+    <div class="choices">
+      <label><input type="radio" name="dir" value="half"> 全角を半角に</label>
+      <label><input type="radio" name="dir" value="full" checked> 半角を全角に</label>
+      <label><input type="radio" name="dir" value="none"> 変換しない（空白と改行の整理だけ）</label>
+    </div>
+  </fieldset>
+  <fieldset id="kinds">
+    <legend>変換する文字</legend>
+    <div class="choices">
+      <label><input type="checkbox" id="alnum" checked> 英字と数字</label>
+      <label><input type="checkbox" id="symbols" checked> 記号（!?@#- など）</label>
+      <label><input type="checkbox" id="space" checked> スペース</label>
+      <label><input type="checkbox" id="kana" checked> カタカナ</label>
+      <label id="hiraganaLabel"><input type="checkbox" id="hiragana"> ひらがなをカタカナに</label>
+    </div>
+  </fieldset>
+  <fieldset>
+    <legend>空白と改行の整理</legend>
+    <div class="choices">
+      <label><input type="checkbox" id="trim" checked> 行の頭と終わりの空白を消す</label>
+      <label><input type="checkbox" id="collapse"> 続いた空白を1つにする</label>
+      <label><input type="checkbox" id="jaSpace"> 日本語の文字のあいだの空白を消す</label>
+      <label><input type="checkbox" id="joinLines"> 段落の中の改行をつなぐ</label>
+      <label><input type="checkbox" id="allLines"> 改行をすべて消す</label>
+      <label><input type="checkbox" id="hyphen" checked> 数字のあいだの横棒をハイフンにそろえる</label>
+    </div>
+  </fieldset>
+</form>
+
+<div class="result" id="result" aria-live="polite">
+  <div class="field">
+    <label for="out">変換した文章</label>
+    <textarea id="out" rows="8" readonly></textarea>
+  </div>
+  <p class="result-note" id="detail"></p>
+  <div class="actions"><button type="button" class="quiet copy-btn" id="copy">変換した文章をコピー</button></div>
+</div>
